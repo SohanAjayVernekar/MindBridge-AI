@@ -35,6 +35,23 @@ npm.cmd ci
 npm.cmd run dev
 ```
 
+For a temporary Cloudflare Quick Tunnel, set `CLOUDFLARE_HOST` to its hostname
+before starting the frontend and add its `https://` origin to
+`DEVASSIST_ALLOWED_ORIGINS` before starting the backend. Quick Tunnel URLs
+change when recreated; keep both app servers and the tunnel running while
+sharing the preview. The frontend proxies API and WebSocket requests to
+`DEVASSIST_BACKEND_URL`, which defaults to `http://127.0.0.1:8085`; set it if
+the backend uses another port.
+
+### Nginx reverse proxy
+
+Build the frontend with `npm.cmd run build`, then serve the contents of
+`frontend\dist` from `/usr/share/nginx/html` and install
+`nginx/default.conf` as the Nginx site configuration. The config serves the
+single-page app, proxies API requests and WebSockets to FastAPI on
+`127.0.0.1:8085`, and forwards the HTTPS scheme from an upstream proxy when
+provided. For public access, terminate TLS at Nginx or an upstream proxy.
+
 Open the [cover page](http://localhost:7498), [workspace](http://localhost:7498/workspace),
 or [Swagger UI](http://127.0.0.1:8085/docs). Sign in at `/login`, create an
 account at `/register`, or choose **Continue as guest** on the cover page.
